@@ -1,0 +1,19 @@
+# Prescription uploads — private medical documents, never commit
+uploads/prescriptions/*.png
+uploads/prescriptions/*.jpg
+uploads/prescriptions/*.jpeg
+uploads/prescriptions/*.pdf
+
+# XAMPP / macOS
+.DS_Store
+Thumbs.db
+
+# PHP error logs
+*.log
+php_errorlog
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
