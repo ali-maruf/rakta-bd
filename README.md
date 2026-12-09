@@ -1,56 +1,68 @@
-# RAKTA.bd — Campus Blood Donation Network
+<div align="center">
 
-A complete DBMS project: **Blood Donation Network for Bangladeshi University Campuses**, built with **PHP + MySQL** and an editorial-style frontend.
+# 🩸 RAKTA.bd
 
----
+**Campus Blood Donation Network for Bangladeshi universities**
 
-## Project Idea
+Students register their blood group, post emergency requests and find eligible donors on their campus in seconds.
 
-Emergency blood is hard to find quickly in Bangladesh. RAKTA solves this by letting students:
-- Register their blood group on a campus-based platform
-- Post emergency blood requests
-- Find nearby eligible donors instantly
-- Filter donors using the medical 90-day rule (donors must wait 90+ days between donations)
+![PHP](https://img.shields.io/badge/PHP-7.4%2B-777BB4?style=flat-square&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-5.7%2B-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![MariaDB](https://img.shields.io/badge/MariaDB-supported-003545?style=flat-square&logo=mariadb&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Project](https://img.shields.io/badge/DBMS-course%20project-dc2626?style=flat-square)
 
----
-
-## Tech Stack
-
-- **Backend**: PHP 7.4+ (uses `mysqli` with prepared statements)
-- **Database**: MySQL 5.7+ / MariaDB
-- **Frontend**: HTML5, CSS3 (custom design — Fraunces + Inter + JetBrains Mono fonts via Google Fonts), vanilla JavaScript
-- **Server**: Any PHP-capable server (XAMPP, WAMP, MAMP, LAMP)
+</div>
 
 ---
 
-## Setup Instructions
+## 💡 The idea
 
-### 1. Install XAMPP (or any PHP + MySQL stack)
+Emergency blood is hard to find quickly in Bangladesh. RAKTA lets students:
 
-Download XAMPP from https://www.apachefriends.org/ and install it. Start **Apache** and **MySQL** from the XAMPP control panel.
+- 🧾 **Register** their blood group on a campus-based platform
+- 🚨 **Post** emergency blood requests
+- 🔎 **Find** nearby eligible donors instantly
+- 🗓️ **Filter** donors by the medical 90-day rule (donors must wait 90+ days between donations)
 
-### 2. Place project files
+## 🧰 Tech stack
 
-Copy the entire `blood_donation` folder to your XAMPP `htdocs` directory:
+| Layer | Tech |
+|---|---|
+| ⚙️ Backend | PHP 7.4+ with `mysqli` and prepared statements |
+| 🗄️ Database | MySQL 5.7+ or MariaDB |
+| 🎨 Frontend | HTML5, CSS3 (Fraunces, Inter and JetBrains Mono from Google Fonts), vanilla JavaScript |
+| 🖥️ Server | Any PHP server: XAMPP, WAMP, MAMP or LAMP |
+
+## 🚀 Getting started
+
+### 1️⃣ Install XAMPP
+
+Download [XAMPP](https://www.apachefriends.org/) and install it. Open the XAMPP Control Panel and start **Apache** and **MySQL**.
+
+### 2️⃣ Put the project in `htdocs`
+
+```bash
+cd C:\xampp\htdocs
+git clone https://github.com/ali-maruf/rakta-bd.git
 ```
-C:\xampp\htdocs\blood_donation\
-```
 
-### 3. Create the database
+You should now have `C:\xampp\htdocs\rakta-bd\`.
 
-Open phpMyAdmin: http://localhost/phpmyadmin
+### 3️⃣ Create the database
 
-Click **Import** → choose `sql/database.sql` → click **Go**.
+1. Open phpMyAdmin 👉 <http://localhost/phpmyadmin>
+2. Click **Import**, choose `sql/database.sql` and click **Go**.
+3. Import these two files the same way, in this order:
+   - `sql/migrate_campus.sql` (adds campus targeting to requests)
+   - `sql/migrate_privacy.sql` (adds the private-profile option for donors)
 
-This will:
-- Create the `blood_donation_db` database
-- Create 4 tables: `donors`, `blood_requests`, `donations`, `responses`
-- Create the `eligible_donors` VIEW
-- Insert 12 sample donors and 5 sample requests
+This creates the `blood_donation_db` database with 4 tables, the `eligible_donors` view, 12 sample donors and 5 sample requests.
 
-### 4. Configure database connection (if needed)
+### 4️⃣ Check the database login (optional)
 
-Open `php/db.php` and update credentials if your MySQL setup is different:
+If your MySQL user or password isn't the XAMPP default, edit `php/db.php`:
+
 ```php
 $host = 'localhost';
 $username = 'root';
@@ -58,74 +70,73 @@ $password = '';
 $database = 'blood_donation_db';
 ```
 
-### 5. Open the website
+### 5️⃣ Open the site
 
-Visit: **http://localhost/blood_donation/**
+👉 <http://localhost/rakta-bd/>
 
-### 6. Test login
+### 6️⃣ Log in with a demo account
 
-Use demo credentials:
-- **Email**: any seeded email (e.g. `rahim@university.edu.bd`)
-- **Password**: `demo123`
+| | |
+|---|---|
+| 📧 Email | any seeded email, e.g. `rahim@university.edu.bd` |
+| 🔑 Password | `demo123` |
 
-Or register a new account from the Register page.
+Or create your own account on the **Register** page.
+
+## 🗺️ Pages
+
+| | Page | File | Purpose |
+|---|---|---|---|
+| 🏠 | Home | `index.php` | Hero, live stats, how it works |
+| 📝 | Register | `register.php` | New donor sign-up |
+| 🔐 | Login | `login.php` | Donor login |
+| 🔎 | Find Donors | `donors.php` | Search and filter donors by eligibility |
+| 📋 | Requests | `requests.php` | All blood requests, filterable |
+| 🚨 | Post Request | `request.php` | Create an emergency request |
+| 🤝 | Respond | `respond.php` | Respond to a specific request |
+| 🏫 | Campus | `campus.php` | Your campus's donors and requests |
+| 📊 | Dashboard | `dashboard.php` | Matching requests, history and donation logging |
+| ℹ️ | About | `about.php` | Explains the database schema |
+
+### 💬 Built-in chatbot
+
+`php/chatbot_widget.php` + `php/chatbot_api.php` add a chat assistant to the site. Ask in plain language, e.g. *"O+ donors at BUET"* or *"urgent requests"*, and it searches donors, requests and stats straight from the database.
+
+General (non-platform) questions get a quick answer from DuckDuckGo. For smarter AI answers, optionally set an `OPENROUTER_API_KEY` environment variable for Apache (a free key from [openrouter.ai](https://openrouter.ai/)). Never paste the key into the code.
+
+## 🗄️ Database design
+
+**Tables**
+
+| Table | Holds |
+|---|---|
+| `donors` | Student profiles: blood group, last donation, eligibility |
+| `blood_requests` | Emergency requests: urgency, status, hospital info |
+| `donations` | History of every donation |
+| `responses` | Donors responding to specific requests |
+
+**View: `eligible_donors`** computes each donor's status automatically:
+
+- 🆕 `Never Donated`: no donation on record yet
+- ✅ `Eligible`: 90+ days since the last donation
+- ⏳ `Not Eligible`: donated within the last 90 days
+
+**Indexes** on `blood_group`, `campus`, `last_donation_date`, `request_status` and `request_blood` keep filtering fast. **Foreign keys** use `ON DELETE CASCADE` / `SET NULL` for referential integrity.
+
+Example queries (JOINs, aggregates and more) are in [`sql/demo_queries.sql`](sql/demo_queries.sql).
+
+## 🎓 DBMS highlights
+
+1. 🧱 **4 normalized tables** with proper relationships
+2. 👁️ A **view** for computed eligibility (`eligible_donors`)
+3. 🔒 **ENUM constraints** for blood groups, urgency and status
+4. ⚡ **Indexes** on every common filter column
+5. 🔗 **Foreign keys** with cascade rules
+6. 🛡️ **Prepared statements** against SQL injection
+7. 🔀 **Multi-table JOINs** in the dashboard
+8. 📈 **Aggregates** (`COUNT`, `SUM`) for the live homepage stats
+9. 📅 **Date arithmetic** (`DATEDIFF`) for the 90-day rule
 
 ---
 
-## Database Schema
-
-### Tables
-
-**donors** — student profiles with blood group, last donation, eligibility tracking
-**blood_requests** — emergency requests with urgency, status, hospital info
-**donations** — historical record of all donations
-**responses** — donors responding to specific requests
-
-### View
-
-**eligible_donors** — automatically computes eligibility status:
-- `Never Donated` (no record yet)
-- `Eligible` (90+ days since last donation)
-- `Not Eligible` (donated within last 90 days)
-
-### Indexes
-
-For fast filtering: `blood_group`, `campus`, `last_donation_date`, `request_status`, `request_blood`
-
-### Foreign Keys
-
-All cross-table references use `FOREIGN KEY` with `ON DELETE CASCADE` / `SET NULL` for proper referential integrity.
-
----
-
-## Pages
-
-| Page | File | Purpose |
-|------|------|---------|
-| Home | `index.php` | Hero + stats + how it works |
-| Register | `register.php` | New donor signup |
-| Login | `login.php` | Donor login |
-| Find Donors | `donors.php` | Search/filter donors with eligibility |
-| Requests | `requests.php` | View all blood requests, filterable |
-| Post Request | `request.php` | Create a new emergency request |
-| Respond | `respond.php` | Respond to a specific request |
-| Dashboard | `dashboard.php` | Personal overview with matching requests, history, donation logging |
-| About | `about.php` | DBMS schema explainer |
-
----
-
-## Project Highlights for DBMS Submission
-
-1. **4 normalized tables** with proper relationships
-2. **VIEW** for computed eligibility (`eligible_donors`)
-3. **ENUM constraints** for data integrity (blood groups, urgency, status)
-4. **Indexes** on all common filter columns
-5. **Foreign keys** with cascade rules
-6. **Prepared statements** preventing SQL injection
-7. **Multi-table JOINs** in dashboard queries
-8. **Aggregate queries** (COUNT, SUM) for live stats on the homepage
-9. **Date arithmetic** (`DATEDIFF`) for the 90-day eligibility rule
-
----
-
-Built with ♥ for Bangladesh.
+<div align="center"><sub>Built with ❤️ for Bangladesh 🇧🇩 · every drop counts</sub></div>
